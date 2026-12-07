@@ -80,9 +80,18 @@ main.container {
 main .form-control { max-width: 40rem; }
 .output-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 
-/* Quiet Instagram link alongside the navbar tagline. */
+/* Keep the social link visible even when the desktop menu is wide. */
+#site-nav .navbar-collapse {
+  flex-wrap: wrap;
+}
+#site-nav .site-nav-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 1rem;
+  flex: 1 0 100%;
+}
 #site-nav .site-instagram {
-  margin-left: 1rem;
   color: var(--bs-secondary-color);
   text-decoration: none;
   white-space: nowrap;
@@ -94,8 +103,12 @@ main .form-control { max-width: 40rem; }
   text-decoration: underline;
 }
 @media (max-width: 767.98px) {
-  #site-nav .site-instagram {
-    display: inline-block;
-    margin: .5rem 0 0;
+  #site-nav .site-nav-meta {
+    align-self: flex-start;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .25rem;
+    margin-top: .5rem;
   }
 }
