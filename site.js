@@ -87,19 +87,19 @@
 
     html += '<a class="navbar-brand" href="' + esc(BRAND.href) + '">' +
       '<img src="' + base + BRAND.icon + '" class="d-inline-block align-top" ' +
-      'style="width: 34px; height: 34px;" alt=""> ' + esc(BRAND.text) + '</a>';
+      'style="width: 42px; height: 42px;" alt=""> ' + esc(BRAND.text) + '</a>';
 
     html += '<button class="navbar-toggler" type="button" data-bs-toggle="collapse" ' +
       'data-bs-target="#siteNavbar" aria-controls="siteNavbar" aria-expanded="false" ' +
       'aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>';
 
     html += '<div class="collapse navbar-collapse" id="siteNavbar">' +
-      '<ul class="navbar-nav me-auto mb-2 mb-md-0">';
+      '<ul class="navbar-nav">';
 
     MENU.forEach(function (entry, i) {
       if (entry.items) {
         var open = entry.items.some(function (it) { return it.href === here; });
-        html += '<li class="nav-item dropdown">' +
+        html += '<li class="nav-item dropdown menu-item-' + i + '">' +
           '<a class="nav-link dropdown-toggle' + (open ? ' active' : '') + '" href="#" ' +
           'id="siteDropdown' + i + '" role="button" data-bs-toggle="dropdown" ' +
           'aria-expanded="false">' + esc(entry.label) + '</a>' +
@@ -114,16 +114,17 @@
         html += '</ul></li>';
       } else {
         var isHere = entry.href === here;
-        html += '<li class="nav-item"><a class="nav-link' + (isHere ? ' active' : '') + '"' +
+        html += '<li class="nav-item menu-item-' + i + '"><a class="nav-link' + (isHere ? ' active' : '') + '"' +
           (isHere ? ' aria-current="page"' : '') + ' href="' + base + esc(entry.href) + '">' +
           esc(entry.label) + '</a></li>';
       }
     });
 
-    html += '</ul><div class="site-nav-meta"><span class="navbar-text small">' + esc(TAGLINE) + '</span>' +
+    html += '</ul>' +
       '<a class="site-instagram small" href="https://www.instagram.com/hail_the_duckfather/" ' +
       'target="_blank" rel="noopener noreferrer" aria-label="Instagram: @hail_the_duckfather">' +
-      '<span aria-hidden="true">◎</span> @hail_the_duckfather</a></div></div></div>';
+      '<span aria-hidden="true">◎</span> @hail_the_duckfather</a>' +
+      '<span class="site-tagline small">' + esc(TAGLINE) + '</span></div></div>';
     return html;
   }
 
