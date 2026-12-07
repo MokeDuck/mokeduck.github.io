@@ -41,14 +41,15 @@
   };
 
   // --------------------------------------------------------------------- menu
-  var BRAND = { text: 'Hail Duckfather?', href: '/', icon: 'favicon.ico' };
+  var BRAND = { text: 'Hail Duckfather', href: '/', icon: 'favicon.ico' };
+  var BRAND_ENDINGS = ['!', '?', '.', '...', '*', ' ;)', ' :D', '‽', '⸮', '¿', '¡', '👍'];
   var TAGLINE = '(The official webbed-site of the Duckfather)';
   var ITEM_ICON = 'Referenced_Media/Feather.ico';
 
   var MENU = [
-    { label: '(Home)', href: 'index.html' },
+    { label: '[Home]', href: 'index.html' },
     {
-      label: '(Feathers Descended From Some Passing Duck)',
+      label: '[Feathers Descended From Some Passing Duck]',
       items: [
         { label: 'The Silly Song', href: 'SillySong.html' },
         { label: 'The Pen', href: 'ThePen.html' },
@@ -58,7 +59,7 @@
       ]
     },
     {
-      label: '(The Great Quack)',
+      label: '[The Great Quack]',
       items: [
         { label: 'The 1st Great Quack', href: 'GreatQuack1.html' },
         { label: 'The Origin of The Duckfather', href: 'GreatQuack2.html' },
@@ -87,7 +88,8 @@
 
     html += '<a class="navbar-brand" href="' + esc(BRAND.href) + '">' +
       '<img src="' + base + BRAND.icon + '" class="d-inline-block align-top" ' +
-      'style="width: 42px; height: 42px;" alt=""> ' + esc(BRAND.text) + '</a>';
+      'style="width: 42px; height: 42px;" alt=""> ' +
+      esc(BRAND.text + BRAND_ENDINGS[Math.floor(Math.random() * BRAND_ENDINGS.length)]) + '</a>';
 
     html += '<button class="navbar-toggler" type="button" data-bs-toggle="collapse" ' +
       'data-bs-target="#siteNavbar" aria-controls="siteNavbar" aria-expanded="false" ' +
