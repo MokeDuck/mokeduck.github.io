@@ -120,10 +120,10 @@
       }
     });
 
-    html += '</ul><span class="navbar-text small">' + esc(TAGLINE) + '</span>' +
+    html += '</ul><div class="site-nav-meta"><span class="navbar-text small">' + esc(TAGLINE) + '</span>' +
       '<a class="site-instagram small" href="https://www.instagram.com/hail_the_duckfather/" ' +
       'target="_blank" rel="noopener noreferrer" aria-label="Instagram: @hail_the_duckfather">' +
-      '<span aria-hidden="true">◎</span> @hail_the_duckfather</a></div></div>';
+      '<span aria-hidden="true">◎</span> @hail_the_duckfather</a></div></div></div>';
     return html;
   }
 
