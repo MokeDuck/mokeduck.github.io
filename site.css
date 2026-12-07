@@ -79,3 +79,23 @@ main.container {
 /* Text inputs on the tool pages. */
 main .form-control { max-width: 40rem; }
 .output-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Quiet Instagram link alongside the navbar tagline. */
+#site-nav .site-instagram {
+  margin-left: 1rem;
+  color: var(--bs-secondary-color);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .15s ease, opacity .15s ease;
+}
+#site-nav .site-instagram:hover,
+#site-nav .site-instagram:focus-visible {
+  color: var(--bs-emphasis-color);
+  text-decoration: underline;
+}
+@media (max-width: 767.98px) {
+  #site-nav .site-instagram {
+    display: inline-block;
+    margin: .5rem 0 0;
+  }
+}
